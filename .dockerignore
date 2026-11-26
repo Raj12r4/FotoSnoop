@@ -1,0 +1,17 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.git
+.gitignore
+Dockerfile
+README.md
+uploads/
+fotosnoop.db
+debug_*.py
+debug_*.jpg
+Report*.pdf

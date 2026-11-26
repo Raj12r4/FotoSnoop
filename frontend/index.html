@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FotoSnoop - Image Forgery Detector</title>
+    <meta name="description" content="Detect image manipulation using Error Level Analysis and multi-signal forensic ensemble. Upload multiple images for simultaneous analysis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="glass-container">
+        <header>
+            <div class="logo">
+                <img src="logo.png" alt="FotoSnoop Logo" class="logo-img">
+                <h1>FotoSnoop</h1>
+            </div>
+            <p class="subtitle">Advanced Image Forgery Detection &amp; Metadata Analysis</p>
+        </header>
+
+        <section id="upload-section" class="upload-zone">
+            <div class="drop-area" id="drop-area">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h3>Drag &amp; Drop your images here</h3>
+                <p>or click to browse &mdash; select multiple files</p>
+                <input type="file" id="fileElem" accept="image/*" multiple hidden>
+            </div>
+            <p class="info-text">Supported formats: JPEG, PNG, JPG &bull; Multiple files supported</p>
+
+            <!-- Preview strip for selected files -->
+            <div id="preview-strip" class="preview-strip hidden">
+                <div class="preview-header">
+                    <h3><i class="fa-solid fa-images"></i> <span id="preview-count">0</span> images selected</h3>
+                    <button id="clear-all-btn" class="clear-all-btn" title="Clear all">
+                        <i class="fa-solid fa-xmark"></i> Clear All
+                    </button>
+                </div>
+                <div id="preview-list" class="preview-list"></div>
+                <button id="analyze-btn" class="primary-btn analyze-btn">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze All Images
+                </button>
+            </div>
+        </section>
+
+        <section id="loading-section" class="hidden">
+            <div class="loader"></div>
+            <p id="loading-text">Analyzing images...</p>
+            <div class="progress-bar-container" id="progress-container">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <p id="progress-text" class="progress-text"></p>
+        </section>
+
+        <section id="batch-results" class="hidden">
+            <!-- Summary bar -->
+            <div class="batch-summary" id="batch-summary">
+                <div class="summary-stat">
+                    <i class="fa-solid fa-images"></i>
+                    <span id="summary-total">0</span>
+                    <span class="summary-label">Total</span>
+                </div>
+                <div class="summary-stat summary-clean">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span id="summary-clean">0</span>
+                    <span class="summary-label">Authentic</span>
+                </div>
+                <div class="summary-stat summary-suspicious">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="summary-suspicious">0</span>
+                    <span class="summary-label">Suspicious</span>
+                </div>
+                <div class="summary-stat summary-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="summary-errors">0</span>
+                    <span class="summary-label">Errors</span>
+                </div>
+            </div>
+
+            <!-- Per-image result cards -->
+            <div id="results-container" class="results-container"></div>
+
+            <button id="reset-btn" class="primary-btn">
+                <i class="fa-solid fa-arrow-rotate-left"></i> Analyze More Images
+            </button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

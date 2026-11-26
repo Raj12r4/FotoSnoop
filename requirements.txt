@@ -1,0 +1,6 @@
+Flask==3.0.0
+Pillow==10.1.0
+numpy==1.26.2
+exifread==3.0.0
+tensorflow
+gunicorn
